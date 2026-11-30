@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cabin", ui-sans-serif, system-ui, Arial, sans-serif;
+  --color-brand: #ff2400;
+  --color-brand-dark: #bb1f00;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #111827;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes loaderOutRed {
+  0% {
+    transform: translate(-50%, -50%) scale(0.02);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes loaderOutWhite {
+  0%, 24% {
+    transform: translate(-50%, -50%) scale(0.02);
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes loaderDotPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    background-color: #ffffff;
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(0.8);
+    background-color: #ffffff;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.82);
+    background-color: #ff2400;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.08);
+    background-color: #ff2400;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    background-color: #ffffff;
+  }
+}
+
+.animate-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: floatSlow 2.4s ease-in-out infinite;
+  }
+}
+
+.animate-pulse-ring {
+  will-change: transform, opacity;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulseRing 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+}
+
+.loader-wave-red {
+  will-change: transform, opacity;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: loaderOutRed 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+.loader-wave-white {
+  will-change: transform, opacity;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: loaderOutWhite 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+.loader-dot-pulse {
+  will-change: transform, background-color;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: loaderDotPulse 1.8s ease-in-out infinite;
+  }
+}
+
+/* Scrollbar styling for cleaner presentation */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 36, 0, 0.7);
+}
