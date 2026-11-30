@@ -26,11 +26,10 @@ interface TimelineExperienceProps {
 
 interface FlattenedItem {
   key: string;
-  kind: "month" | "image";
   month: string;
   monthIndex: number;
   progress: number;
-  src?: string;
+  src: string;
 }
 
 const QUADRANT_POSITIONS = [
@@ -73,22 +72,12 @@ export function TimelineExperience({
     const railSteps = Math.max(1, MONTH_TICKS.length - 1);
 
     months.forEach((m, monthIdx) => {
-      const monthProgress = monthIdx / railSteps;
-      list.push({
-        key: `${activeCategory}-month-${m.month}-${monthIdx}`,
-        kind: "month",
-        month: m.month,
-        monthIndex: monthIdx,
-        progress: monthProgress,
-      });
-
       const imgCount = m.images.length;
       m.images.forEach((src, imgIdx) => {
         const imgProgress =
           (monthIdx + (imgIdx + 1) / (imgCount + 1)) / railSteps;
         list.push({
           key: `${activeCategory}-img-${monthIdx}-${imgIdx}`,
-          kind: "image",
           month: m.month,
           monthIndex: monthIdx,
           progress: imgProgress,
@@ -230,9 +219,8 @@ export function TimelineExperience({
 
         const itemCenter = items[i].progress;
         const delta = (clamped - itemCenter) * (railSteps * 2.4);
-        const isMonth = items[i].kind === "month";
 
-        if (isMonth ? delta < -1.15 || delta > 1.05 : delta < -3.0 || delta > 1.5) {
+        if (delta < -3.0 || delta > 1.5) {
           el.style.opacity = "0";
           el.style.visibility = "hidden";
           continue;
@@ -245,8 +233,8 @@ export function TimelineExperience({
         if (reducedMotion) {
           const dist = Math.abs(delta);
           const opacity = Math.max(0, 1 - dist * 0.95);
-          const xOffset = isMonth ? 0 : quad.x * 0.85 * xMultiplier;
-          const yOffset = isMonth ? -28 : quad.y * 0.85 * yMultiplier;
+          const xOffset = quad.x * 0.85 * xMultiplier;
+          const yOffset = quad.y * 0.85 * yMultiplier;
           el.style.opacity = String(opacity);
           el.style.transform = `translate3d(calc(-50% + ${xOffset}vw), calc(-50% + ${yOffset}vh), 0) scale(1)`;
         } else {
@@ -255,22 +243,15 @@ export function TimelineExperience({
             delta < 0
               ? Math.max(0.22, 1 + delta * 0.25)
               : 1 + delta * 0.28;
-          const opacity = isMonth
-            ? delta < 0
-              ? Math.max(0, 1 + delta / 1.15)
-              : Math.max(0, 1 - delta / 1.05)
-            : delta < 0
+          const opacity =
+            delta < 0
               ? Math.max(0, Math.min(1, 1 + delta / 2.6))
               : Math.max(0, 1 - delta / 1.25);
 
           const spread =
             delta < 0 ? 0.65 + (1 + delta / 3.0) * 0.45 : 1.1 + delta * 0.28;
-          const xOffset = isMonth ? 0 : quad.x * spread * xMultiplier;
-          const yOffset = isMonth
-            ? isNarrow
-              ? -32.5
-              : -31
-            : quad.y * spread * yMultiplier;
+          const xOffset = quad.x * spread * xMultiplier;
+          const yOffset = quad.y * spread * yMultiplier;
 
           el.style.opacity = opacity.toFixed(3);
           el.style.transform = `translate3d(calc(-50% + ${xOffset.toFixed(
@@ -443,27 +424,17 @@ export function TimelineExperience({
                   visibility: "hidden",
                   willChange: "transform, opacity",
                 }}
-                className={
-                  item.kind === "month"
-                    ? "pointer-events-none absolute top-1/2 left-1/2 select-none text-center"
-                    : "pointer-events-none absolute top-1/2 left-1/2 w-36 sm:w-52 md:w-64"
-                }
+                className="pointer-events-none absolute top-1/2 left-1/2 w-36 sm:w-52 md:w-64"
               >
-                {item.kind === "month" ? (
-                  <span className="inline-block rounded-full bg-white/85 px-5 py-1.5 text-2xl font-bold tracking-tight text-slate-900 shadow-sm backdrop-blur-sm sm:text-5xl">
-                    {item.month}
-                  </span>
-                ) : (
-                  <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-sm">
-                    <img
-                      src={item.src}
-                      alt={`${item.month} ${activeCategory} highlight`}
-                      loading={item.monthIndex <= 1 ? "eager" : "lazy"}
-                      decoding="async"
-                      className="h-auto w-full rounded-xl object-contain"
-                    />
-                  </div>
-                )}
+                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-sm">
+                  <img
+                    src={item.src}
+                    alt={`${item.month} ${activeCategory} highlight`}
+                    loading={item.monthIndex <= 1 ? "eager" : "lazy"}
+                    decoding="async"
+                    className="h-auto w-full rounded-xl object-contain"
+                  />
+                </div>
               </li>
             ))}
           </ul>
